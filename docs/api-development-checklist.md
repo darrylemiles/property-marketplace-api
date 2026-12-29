@@ -10,13 +10,13 @@ Source of truth: [backend scope](backend-scope-and-features.md) → [API specifi
 - [ ] Confirm logical tables/enums, constraints, indexes, category applicability and lifecycle; design Prisma schema/ERD.
 - [ ] Define API user stories and acceptance criteria; create GitHub Projects backlog (epic → story → task).
 - [ ] Define backend repository conventions, module boundaries and `AGENTS.md`; record architecture decisions.
-- [ ] Pin compatible Node.js/pnpm/NestJS/Prisma versions; document local setup; validate provider costs/limits against budget before committing to paid resources.
+- [ ] Pin compatible Node.js/npm/NestJS/Prisma versions; document local setup; validate provider costs/limits against budget before committing to paid resources.
 
 **Exit:** Approved scope, initial data design, API contracts and backlog. No implementation before resolving blockers.
 
 ## Stage 1 — Repository and API foundation
 
-- [ ] Initialize independent NestJS TypeScript project using pnpm and Express.
+- [ ] Initialize independent NestJS TypeScript project using npm and Express.
 - [ ] Configure GitHub repo, main/develop/feature branches, protected merges, Conventional Commits; ESLint, Prettier, Husky and lint-staged.
 - [ ] Organize modules: auth, users, categories, listings, media, favorites, reports, admin, mail, health; common/config/database.
 - [ ] Configure local Docker Compose PostgreSQL, environment files and validated ConfigModule; keep secrets out of Git.

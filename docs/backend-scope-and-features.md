@@ -71,7 +71,7 @@ Publishing is immediate after valid submission, not a moderation queue. Draft cr
 | Layer | Approved choice |
 |---|---|
 | Runtime / framework | Node.js, TypeScript, NestJS, Express |
-| Package manager / structure | pnpm, independent repo, modular monolith |
+| Package manager / structure | npm, independent repo, modular monolith |
 | Database | PostgreSQL, Prisma ORM & Migrate; UUID v7 IDs; SQL indexes/constraints where required |
 | API | REST, URI versioning /api/v1, Swagger/OpenAPI, class-validator/class-transformer |
 | Auth | Passport, JWT, Argon2id, Google OAuth/OIDC; HttpOnly cookie sessions |
