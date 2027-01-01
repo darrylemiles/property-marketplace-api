@@ -7,12 +7,15 @@ import { LoggerModule } from 'nestjs-pino';
 import { z } from 'zod';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
 
 const origin = z.url({ protocol: /^https?$/ }).refine((value) => {
   return value === new URL(value).origin;
 }, 'Use an exact HTTP(S) origin without a path');
 
 const environment = z.object({
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
@@ -67,6 +70,8 @@ const environment = z.object({
         },
       }),
     }),
+    AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
