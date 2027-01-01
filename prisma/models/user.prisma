@@ -6,7 +6,6 @@ model User {
   lastName        String
   role            UserRole   @default(USER)
   status          UserStatus @default(ACTIVE)
-  emailVerifiedAt DateTime?
   createdAt       DateTime   @default(now())
   updatedAt       DateTime   @updatedAt
 
