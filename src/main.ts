@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { Logger as PinoLogger } from 'nestjs-pino';
 import { AppModule } from './app.module.js';
 import { ZodValidationPipe } from 'nestjs-zod';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
@@ -25,6 +26,9 @@ async function bootstrap() {
 
   app.useGlobalPipes(new ZodValidationPipe());
 
+  await app.init();
+  // Nest scopes its default 404 handler to the global prefix.
+  app.use(app.get(HttpExceptionFilter).notFound);
   await app.listen(port);
   new Logger('Bootstrap').log(
     `API is running on port ${port} in ${mode} mode...`,

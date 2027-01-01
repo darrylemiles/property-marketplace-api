@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { randomUUID } from 'node:crypto';
 import { LoggerModule } from 'nestjs-pino';
@@ -9,6 +9,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
+import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
 const origin = z.url({ protocol: /^https?$/ }).refine((value) => {
   return value === new URL(value).origin;
@@ -16,6 +17,8 @@ const origin = z.url({ protocol: /^https?$/ }).refine((value) => {
 
 const environment = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.coerce.number().int().positive().default(900),
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
@@ -74,6 +77,11 @@ const environment = z.object({
     UsersModule,
   ],
   controllers: [AppController],
-  providers: [AppService, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [
+    AppService,
+    HttpExceptionFilter,
+    { provide: APP_FILTER, useExisting: HttpExceptionFilter },
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule {}
