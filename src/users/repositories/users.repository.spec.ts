@@ -13,7 +13,9 @@ describe('UsersRepository', () => {
       .compile();
 
     const repository = module.get(UsersRepository);
-    await expect(repository.findByEmail('missing@example.com')).resolves.toBeNull();
+    await expect(
+      repository.findByEmail('missing@example.com'),
+    ).resolves.toBeNull();
     expect(findUnique).toHaveBeenCalledWith({
       where: { email: 'missing@example.com' },
     });

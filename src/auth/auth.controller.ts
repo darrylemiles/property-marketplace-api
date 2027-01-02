@@ -9,7 +9,9 @@ import {
 import { LoginDto } from './dto/login.dto.js';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { Public } from './public.decorator.js';
 
+@Public()
 @Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

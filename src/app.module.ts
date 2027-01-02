@@ -8,6 +8,8 @@ import { z } from 'zod';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { JwtAuthGuard } from './auth/jwt-auth.guard.js';
+import { RolesGuard } from './auth/roles.guard.js';
 import { UsersModule } from './users/users.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 
@@ -81,7 +83,10 @@ const environment = z.object({
     AppService,
     HttpExceptionFilter,
     { provide: APP_FILTER, useExisting: HttpExceptionFilter },
+    // Order matters: rate limiting, then token verification, then roles.
     { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class AppModule {}
