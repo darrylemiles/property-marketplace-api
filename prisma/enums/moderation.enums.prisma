@@ -1,0 +1,4 @@
+enum ModerationActionType {
+  USER_SUSPEND
+  USER_UNSUSPEND
+}
